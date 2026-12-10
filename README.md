@@ -54,7 +54,9 @@ doc-assistant-agent/
 ├── .env.example           # 配置模板，复制成 .env 再填
 ├── .gitignore             # 排除 .venv / __pycache__ / .env
 ├── data/docs/*.md         # 52 份制度文档
-└── scripts/gen_docs.py    # 生成语料的一次性脚本（只生成其中 49 份）
+├── scripts/gen_docs.py    # 生成语料的一次性脚本（只生成其中 49 份）
+├── docs/*.png             # README 用的界面截图（正常回答 / 拒答）
+└── LICENSE                # MIT
 ```
 
 > `scripts/gen_docs.py` 只负责那 49 份模板化文档；`差旅报销.md`、`考勤休假.md`、`采购付款.md` 这 3 份是手写的，脚本不会覆盖也不会重建它们。
