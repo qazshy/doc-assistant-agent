@@ -1,0 +1,8 @@
+# 只用 Python 标准库以外的这 5 个包，其余都是它们的依赖。
+# 装：pip install -r requirements.txt
+
+fastapi==0.162.0
+uvicorn==0.54.0
+litellm==1.109.1
+pydantic==2.14.3
+python-dotenv==1.2.4

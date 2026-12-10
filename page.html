@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>文档问答</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 680px; margin: 50px auto; padding: 0 20px; color: #222; }
+  h3 { margin-bottom: 4px; }
+  .tip { color: #888; font-size: 13px; margin-top: 0; }
+  .row { display: flex; gap: 8px; }
+  input { flex: 1; padding: 10px; font-size: 16px; box-sizing: border-box; }
+  button { padding: 10px 22px; font-size: 15px; cursor: pointer; }
+  #out { margin-top: 22px; white-space: pre-wrap; background: #f6f6f6; padding: 14px 16px;
+         border-radius: 8px; min-height: 44px; font-size: 15px; line-height: 1.6; }
+  #src { margin-top: 10px; font-size: 13px; color: #666; }
+  #src div { padding: 3px 0; }
+  .refused { color: #b26b00; }
+</style>
+</head>
+<body>
+  <h3>文档问答</h3>
+  <p class="tip">只能回答公司制度文档（差旅报销、考勤休假、采购付款、IT 与行政等）里的内容，其他问题它会说不知道。</p>
+
+  <div class="row">
+    <input id="q" value="出差住宿一晚能报多少" placeholder="问点什么" onkeydown="if(event.key==='Enter')send()">
+    <button onclick="send()">发送</button>
+  </div>
+
+  <div id="out">（答案会显示在这里）</div>
+  <div id="src"></div>
+
+<script>
+const API = "http://127.0.0.1:8000/chat";   // 后端换了端口，这里要一起改
+
+async function send() {
+  const out = document.getElementById("out");
+  const src = document.getElementById("src");
+  const question = document.getElementById("q").value.trim();
+  if (!question) return;
+
+  out.className = "";
+  out.textContent = "检索中…";
+  src.textContent = "";
+
+  try {
+    const resp = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: question })
+    });
+    const data = await resp.json();
+
+    out.textContent = data.answer;
+    if (data.refused) out.className = "refused";
+
+    // 出处：后端返回的 sources 数组，一个个列出来
+    if (data.sources && data.sources.length) {
+      src.innerHTML = "<strong>出处</strong>" +
+        data.sources.map(s => `<div>· ${s.file} — ${s.section}（相关度 ${s.score}）</div>`).join("");
+    } else if (data.refused) {
+      src.textContent = "（未引用任何资料，所以拒答）";
+    }
+
+  } catch (e) {
+    out.className = "";
+    out.textContent = "请求失败：" + e.message +
+      "\n\n检查：后端是否在运行？端口是不是 8000？F12 看 Console。";
+  }
+}
+</script>
+</body>
+</html>
