@@ -1,0 +1,33 @@
+name: CI
+
+# 只跑不需要模型的检查：
+#   pytest  —— 单元测试，断言的是「代码没写错」，几秒出结果
+#   run_eval —— 检索层指标，断言的是「检索没变差」，同样不需要模型
+# 端到端评测（--with-llm / run_tools_eval.py）要 ollama，不放进 CI。
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: 单元测试
+        run: python -m pytest
+
+      - name: 检索层评测
+        run: python evals/run_eval.py

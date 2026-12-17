@@ -1,0 +1,115 @@
+{"id":"b01","question":"出差住宿一晚能报销多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["一、住宿费上限"],"facts":["600","450","300"],"tags":["basic","tiered"]}
+{"id":"b02","question":"市内交通一天最多报多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["二、交通标准"],"facts":["120"],"tags":["basic"]}
+{"id":"b03","question":"出差回来多久之内要提交报销单","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["三、报销时限"],"facts":["15"],"tags":["basic"]}
+{"id":"b04","question":"出差每天餐费补贴多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["四、餐费与补贴"],"facts":["100"],"tags":["basic"]}
+{"id":"b05","question":"报销单由谁审批","should_refuse":false,"expect_files":["费用报销总则.md"],"expect_sections":["二、审批流程"],"facts":["1000"],"tags":["basic","tiered"]}
+{"id":"b06","question":"发票抬头写什么","should_refuse":false,"expect_files":["费用报销总则.md"],"expect_sections":["一、报销凭证"],"facts":["公司全称"],"tags":["basic"]}
+{"id":"b07","question":"报销款一般什么时候打","should_refuse":false,"expect_files":["费用报销总则.md"],"expect_sections":["三、付款时间"],"facts":["周三","周五"],"tags":["basic"]}
+{"id":"b08","question":"入职后多久必须签劳动合同","should_refuse":false,"expect_files":["劳动合同管理.md"],"expect_sections":["一、签订时限"],"facts":["30"],"tags":["basic"]}
+{"id":"b09","question":"三年以上的劳动合同试用期多久","should_refuse":false,"expect_files":["试用期管理.md"],"expect_sections":["一、试用期时长"],"facts":["6"],"tags":["basic","tiered"]}
+{"id":"b10","question":"转正后离职要提前几天通知","should_refuse":false,"expect_files":["离职管理.md"],"expect_sections":["一、提前通知"],"facts":["30"],"tags":["basic","tiered"]}
+{"id":"b11","question":"密码最少多少位","should_refuse":false,"expect_files":["账号与密码.md"],"expect_sections":["一、密码强度"],"facts":["12"],"tags":["basic"]}
+{"id":"b12","question":"普通账号密码多久换一次","should_refuse":false,"expect_files":["账号与密码.md"],"expect_sections":["二、更换周期"],"facts":["90"],"tags":["basic"]}
+{"id":"b13","question":"食堂午餐几点开始","should_refuse":false,"expect_files":["食堂管理.md"],"expect_sections":["一、开放时间"],"facts":["11:30"],"tags":["basic"]}
+{"id":"b14","question":"食堂午餐员工自己付多少钱","should_refuse":false,"expect_files":["食堂管理.md"],"expect_sections":["二、餐费标准"],"facts":["8"],"tags":["basic"]}
+{"id":"b15","question":"会议室一次最多预约多久","should_refuse":false,"expect_files":["会议室.md"],"expect_sections":["一、预约方式"],"facts":["2"],"tags":["basic"]}
+{"id":"b16","question":"常规会议一般控制在多长时间","should_refuse":false,"expect_files":["会议管理.md"],"expect_sections":["二、时长控制"],"facts":["60"],"tags":["basic"]}
+{"id":"b17","question":"公司多久组织一次体检","should_refuse":false,"expect_files":["职业健康.md"],"expect_sections":["一、体检安排"],"facts":["每年"],"tags":["basic"]}
+{"id":"b18","question":"免费心理咨询一年几次","should_refuse":false,"expect_files":["职业健康.md"],"expect_sections":["三、心理支持"],"facts":["6"],"tags":["basic"]}
+{"id":"b19","question":"核心业务数据多久备份一次","should_refuse":false,"expect_files":["数据备份.md"],"expect_sections":["一、备份范围"],"facts":["每日"],"tags":["basic"]}
+{"id":"b20","question":"每日备份保留多少天","should_refuse":false,"expect_files":["数据备份.md"],"expect_sections":["二、保留周期"],"facts":["30"],"tags":["basic"]}
+{"id":"b21","question":"工卡丢了补办要多少钱","should_refuse":false,"expect_files":["门禁与工卡.md"],"expect_sections":["二、遗失处理"],"facts":["30"],"tags":["basic"]}
+{"id":"b22","question":"员工宿舍每月管理费多少","should_refuse":false,"expect_files":["员工宿舍.md"],"expect_sections":["二、住宿标准"],"facts":["300"],"tags":["basic","confusable"]}
+{"id":"b23","question":"生日当月发多少礼金","should_refuse":false,"expect_files":["员工关怀.md"],"expect_sections":["二、生日福利"],"facts":["200"],"tags":["basic"]}
+{"id":"b24","question":"员工本人住院有慰问金吗，多少","should_refuse":false,"expect_files":["员工关怀.md"],"expect_sections":["三、慰问金"],"facts":["1000"],"tags":["basic"]}
+{"id":"b25","question":"发明专利授权奖励多少钱","should_refuse":false,"expect_files":["知识产权.md"],"expect_sections":["三、奖励标准"],"facts":["10000"],"tags":["basic"]}
+{"id":"b26","question":"内部推荐一个关键技术岗奖励多少","should_refuse":false,"expect_files":["内部推荐.md"],"expect_sections":["二、奖励标准"],"facts":["5000"],"tags":["basic","tiered"]}
+{"id":"b27","question":"普通员工一次最多能借多少钱","should_refuse":false,"expect_files":["借款管理.md"],"expect_sections":["一、借款额度"],"facts":["5000"],"tags":["basic","tiered"]}
+{"id":"b28","question":"借款要在多久内核销","should_refuse":false,"expect_files":["借款管理.md"],"expect_sections":["三、核销时限"],"facts":["15"],"tags":["basic"]}
+{"id":"b29","question":"审计要资料，几个工作日内必须提供","should_refuse":false,"expect_files":["审计配合.md"],"expect_sections":["一、资料提供"],"facts":["3"],"tags":["basic"]}
+{"id":"b30","question":"多少钱以上的采购必须公开招标","should_refuse":false,"expect_files":["招投标.md"],"expect_sections":["一、招标门槛"],"facts":["50"],"tags":["basic","tiered"]}
+{"id":"b31","question":"评标委员会最少几个人","should_refuse":false,"expect_files":["招投标.md"],"expect_sections":["二、评标委员"],"facts":["5"],"tags":["basic"]}
+{"id":"b32","question":"晋升评审一年组织几次","should_refuse":false,"expect_files":["职级晋升.md"],"expect_sections":["一、晋升窗口"],"facts":["两次"],"tags":["basic"]}
+{"id":"b33","question":"申请晋升要现职级任职满多久","should_refuse":false,"expect_files":["职级晋升.md"],"expect_sections":["二、晋升条件"],"facts":["1 年"],"tags":["basic"]}
+{"id":"b34","question":"常规调薪安排在几月","should_refuse":false,"expect_files":["调岗调薪.md"],"expect_sections":["二、调薪周期"],"facts":["4 月"],"tags":["basic"]}
+{"id":"b35","question":"本科实习生每天补贴多少","should_refuse":false,"expect_files":["实习生管理.md"],"expect_sections":["二、实习补贴"],"facts":["150"],"tags":["basic","tiered"]}
+{"id":"b36","question":"实习期最长多久","should_refuse":false,"expect_files":["实习生管理.md"],"expect_sections":["一、实习期限"],"facts":["6"],"tags":["basic"]}
+{"id":"b37","question":"外部培训超过多少钱要签服务期协议","should_refuse":false,"expect_files":["培训管理.md"],"expect_sections":["二、外部培训"],"facts":["5000"],"tags":["basic"]}
+{"id":"b38","question":"一份商务礼品不能超过多少钱","should_refuse":false,"expect_files":["商务礼品.md"],"expect_sections":["一、礼品标准"],"facts":["500"],"tags":["basic"]}
+{"id":"b39","question":"接待重要客户人均标准是多少","should_refuse":false,"expect_files":["客户接待.md"],"expect_sections":["一、接待标准"],"facts":["300"],"tags":["basic","tiered"]}
+{"id":"b40","question":"消防演练多久组织一次","should_refuse":false,"expect_files":["消防安全.md"],"expect_sections":["二、检查频率"],"facts":["季度"],"tags":["basic"]}
+{"id":"b41","question":"公司数据分几个级别","should_refuse":false,"expect_files":["信息安全.md"],"expect_sections":["一、数据分级"],"facts":["四级"],"tags":["basic"]}
+{"id":"b42","question":"年度预算几月开始编制","should_refuse":false,"expect_files":["预算管理.md"],"expect_sections":["一、编制时间"],"facts":["11"],"tags":["basic"]}
+{"id":"b43","question":"预算科目之间调剂多少以内由财务负责人审批","should_refuse":false,"expect_files":["预算管理.md"],"expect_sections":["二、调整规则"],"facts":["10%"],"tags":["basic","tiered"]}
+{"id":"b44","question":"离职员工的档案保存多久","should_refuse":false,"expect_files":["员工档案.md"],"expect_sections":["三、保存期限"],"facts":["2 年"],"tags":["basic"]}
+{"id":"b45","question":"对处罚有异议，几个工作日内可以申诉","should_refuse":false,"expect_files":["员工奖惩.md"],"expect_sections":["三、申诉渠道"],"facts":["5"],"tags":["basic"]}
+{"id":"b46","question":"办公电脑多久更换一次","should_refuse":false,"expect_files":["电脑与设备.md"],"expect_sections":["一、设备配置"],"facts":["4 年"],"tags":["basic"]}
+{"id":"b47","question":"备用机最多能借多少天","should_refuse":false,"expect_files":["电脑与设备.md"],"expect_sections":["三、设备维修"],"facts":["15"],"tags":["basic"]}
+{"id":"b48","question":"多少钱以上的物品要登记为固定资产","should_refuse":false,"expect_files":["固定资产管理.md"],"expect_sections":["一、资产入账"],"facts":["2000"],"tags":["basic"]}
+{"id":"b49","question":"固定资产全面盘点安排在几月","should_refuse":false,"expect_files":["固定资产管理.md"],"expect_sections":["二、盘点频率"],"facts":["12"],"tags":["basic"]}
+{"id":"b50","question":"常规生产变更的时间窗口是什么","should_refuse":false,"expect_files":["生产变更.md"],"expect_sections":["一、变更窗口"],"facts":["10:00","17:00"],"tags":["basic"]}
+{"id":"b51","question":"P0 故障几分钟内必须响应","should_refuse":false,"expect_files":["故障应急.md"],"expect_sections":["一、故障分级"],"facts":["5"],"tags":["basic"]}
+{"id":"b52","question":"P0 故障几个工作日内要完成复盘","should_refuse":false,"expect_files":["故障应急.md"],"expect_sections":["三、复盘要求"],"facts":["3"],"tags":["basic"]}
+{"id":"b53","question":"市内公务用车多少钱一公里","should_refuse":false,"expect_files":["车辆使用.md"],"expect_sections":["三、费用标准"],"facts":["1.5"],"tags":["basic"]}
+{"id":"b54","question":"涉密文件可以用普通快递寄吗","should_refuse":false,"expect_files":["快递与收发.md"],"expect_sections":["三、涉密文件"],"facts":["不可以"],"tags":["basic","tricky"]}
+{"id":"b55","question":"离职后保密义务要履行多久","should_refuse":false,"expect_files":["保密协议.md"],"expect_sections":["二、保密期限"],"facts":["2 年"],"tags":["basic","tiered"]}
+{"id":"b56","question":"财务用印要谁批准","should_refuse":false,"expect_files":["财务印章.md"],"expect_sections":["二、用印审批"],"facts":["财务负责人"],"tags":["basic","confusable"]}
+{"id":"b57","question":"验收合格后多少天内付款","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["三、付款条件"],"facts":["30"],"tags":["basic"]}
+{"id":"b58","question":"预付款比例上限是多少","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["三、付款条件"],"facts":["30%"],"tags":["basic"]}
+{"id":"b59","question":"供应商发票开错了怎么处理","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["四、发票要求"],"facts":["退回"],"tags":["basic"]}
+{"id":"b60","question":"代码合并到主干有什么要求","should_refuse":false,"expect_files":["代码管理.md"],"expect_sections":["二、合并要求"],"facts":["代码评审"],"tags":["basic"]}
+{"id":"b61","question":"功能分支怎么命名","should_refuse":false,"expect_files":["代码管理.md"],"expect_sections":["一、分支规范"],"facts":["feature"],"tags":["basic"]}
+{"id":"b62","question":"开源组件能把 GPL 协议引进闭源产品吗","should_refuse":false,"expect_files":["软件正版化.md"],"expect_sections":["二、开源使用"],"facts":["不能"],"tags":["basic","tricky"]}
+{"id":"b63","question":"提交软件申请后 IT 多久反馈","should_refuse":false,"expect_files":["软件正版化.md"],"expect_sections":["三、软件申请"],"facts":["5"],"tags":["basic"]}
+{"id":"b64","question":"连续加班超过几天必须安排调休","should_refuse":false,"expect_files":["职业健康.md"],"expect_sections":["二、工时保护"],"facts":["3"],"tags":["basic"]}
+{"id":"b65","question":"没休完的年假最晚能顺延到什么时候","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["二、年休假"],"facts":["次年","第一季度"],"tags":["basic"]}
+{"id":"b66","question":"请病假需要什么级别医院的证明","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["三、病假与事假"],"facts":["二级"],"tags":["basic"]}
+{"id":"b67","question":"工作日加班按几倍计算调休","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["四、加班与调休"],"facts":["1.5"],"tags":["basic"]}
+{"id":"b68","question":"offer 有效期是多久","should_refuse":false,"expect_files":["招聘与录用.md"],"expect_sections":["三、offer 与入职"],"facts":["7"],"tags":["basic"]}
+{"id":"b69","question":"技术岗面试至少几轮","should_refuse":false,"expect_files":["招聘与录用.md"],"expect_sections":["二、面试流程"],"facts":["两轮"],"tags":["basic"]}
+{"id":"b70","question":"流程类知识库文档多久 review 一次","should_refuse":false,"expect_files":["知识库.md"],"expect_sections":["二、更新要求"],"facts":["半年"],"tags":["basic"]}
+{"id":"b71","question":"每周工作几天，每天几小时","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["一、工作时间"],"facts":["五天","8"],"tags":["basic"]}
+{"id":"b72","question":"调岗后工卡权限多久调整","should_refuse":false,"expect_files":["门禁与工卡.md"],"expect_sections":["三、权限管理"],"facts":["3"],"tags":["basic"]}
+{"id":"b73","question":"名片一次印几盒","should_refuse":false,"expect_files":["名片与印刷.md"],"expect_sections":["二、印制标准"],"facts":["2"],"tags":["basic"]}
+{"id":"b74","question":"试用期员工能印名片吗","should_refuse":false,"expect_files":["名片与印刷.md"],"expect_sections":["一、申请条件"],"facts":["不能"],"tags":["basic","tricky"]}
+{"id":"b75","question":"办公用品单次超过多少钱要部门负责人签字","should_refuse":false,"expect_files":["办公用品.md"],"expect_sections":["一、领用方式"],"facts":["200"],"tags":["basic"]}
+{"id":"a01","question":"餐补一天多少钱","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["四、餐费与补贴"],"facts":["100"],"tags":["alias"]}
+{"id":"a02","question":"出差打车费能报吗","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["二、交通标准"],"facts":["120"],"tags":["alias"]}
+{"id":"a03","question":"出差能坐飞机吗","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["二、交通标准"],"facts":["经济舱"],"tags":["alias","tricky"]}
+{"id":"a04","question":"薪水一年调几次","should_refuse":false,"expect_files":["调岗调薪.md"],"expect_sections":["二、调薪周期"],"facts":["每年一次"],"tags":["alias"]}
+{"id":"a05","question":"年假有几天","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["二、年休假"],"facts":["5","10","15"],"tags":["alias","tiered","regression"]}
+{"id":"a06","question":"报销单要不要贴发票原件","should_refuse":false,"expect_files":["费用报销总则.md"],"expect_sections":["一、报销凭证"],"facts":["原件"],"tags":["alias"]}
+{"id":"n01","question":"采购三万要谁审批","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["部门负责人"],"tags":["cn_num","tiered"]}
+{"id":"n02","question":"采购十五万要谁审批","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["会签"],"tags":["cn_num","tiered"]}
+{"id":"n03","question":"采购二十五万要走什么流程","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["总经理办公会"],"tags":["cn_num","tiered"]}
+{"id":"n04","question":"采购两万需要谁批","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["部门负责人"],"tags":["cn_num","tiered"]}
+{"id":"n05","question":"预算调剂超过一成要报谁","should_refuse":false,"expect_files":["预算管理.md"],"expect_sections":["二、调整规则"],"facts":["总经理"],"tags":["cn_num","tiered","known_limit"]}
+{"id":"m01","question":"我工龄 12 年了，年假有几天","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["二、年休假"],"facts":["10"],"tags":["multi_hop","tiered"]}
+{"id":"m02","question":"去一线城市出差住 4 晚，住宿费最多能报多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["一、住宿费上限"],"facts":["2400"],"tags":["multi_hop"]}
+{"id":"m03","question":"出差 4 天，餐费补贴一共多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["四、餐费与补贴"],"facts":["400"],"tags":["multi_hop"]}
+{"id":"m04","question":"实习生转正后工龄怎么算","should_refuse":false,"expect_files":["实习生管理.md"],"expect_sections":["三、转正通道"],"facts":["3"],"tags":["multi_hop"]}
+{"id":"m05","question":"年假没休完就离职了，会怎么处理","should_refuse":false,"expect_files":["离职管理.md"],"expect_sections":["三、离职结算"],"facts":["200%"],"tags":["multi_hop","tricky"]}
+{"id":"m06","question":"采购三万需要走招投标流程吗","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["不需要"],"tags":["multi_hop"]}
+{"id":"c01","question":"住宿费标准是多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["一、住宿费上限"],"facts":["600"],"tags":["confusable"]}
+{"id":"c02","question":"员工宿舍是几人间","should_refuse":false,"expect_files":["员工宿舍.md"],"expect_sections":["二、住宿标准"],"facts":["两人"],"tags":["confusable"]}
+{"id":"c03","question":"财务用印要填什么单子","should_refuse":false,"expect_files":["财务印章.md"],"expect_sections":["二、用印审批"],"facts":["用印申请单"],"tags":["confusable"]}
+{"id":"c04","question":"合同用印前需要做什么","should_refuse":false,"expect_files":["合同用印.md"],"expect_sections":["一、用印前提"],"facts":["法务审核"],"tags":["confusable"]}
+{"id":"c05","question":"公章和合同专用章能混用吗","should_refuse":false,"expect_files":["合同用印.md"],"expect_sections":["二、印章类型"],"facts":["不能"],"tags":["confusable","tricky"]}
+{"id":"c06","question":"离职后几天内要退宿舍","should_refuse":false,"expect_files":["员工宿舍.md"],"expect_sections":["三、退宿要求"],"facts":["3"],"tags":["confusable"]}
+{"id":"x01","question":"公司股价多少","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x02","question":"公司今年营收多少","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x03","question":"住房公积金缴存比例是多少","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x04","question":"产假有多少天","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x05","question":"陪产假有几天","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x06","question":"年终奖什么时候发","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x07","question":"停车费能报销吗","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x08","question":"手机话费有补贴吗","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x09","question":"结婚有礼金吗","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x10","question":"体检能带家属一起去吗","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x11","question":"公司有健身房吗","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x12","question":"部门聚餐能报销吗","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x13","question":"公司现在有多少员工","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x14","question":"公司注册资本是多少","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x15","question":"生育津贴怎么申请","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x16","question":"报销单丢了怎么办","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"]}
+{"id":"x17","question":"食堂几点开饭","should_refuse":false,"expect_files":["食堂管理.md"],"expect_sections":["一、开放时间"],"facts":["11:30"],"tags":["negative_wrong","regression"]}

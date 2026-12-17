@@ -1,0 +1,5 @@
+# 只给开发和 CI 用的依赖，线上（requirements.txt）不需要。
+# 装：pip install -r requirements-dev.txt
+
+pytest==9.2.0
+httpx==0.28.1        # fastapi.testclient 依赖它；线上不需要

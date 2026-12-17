@@ -1,0 +1,20 @@
+{"id":"t01","question":"出差 4 天，餐费补贴一共多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["四、餐费与补贴"],"facts":["400"],"tags":["tool_calc"],"expect_tools":["search_policy","calc"]}
+{"id":"t02","question":"去一线城市出差住 4 晚，住宿费最多能报多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["一、住宿费上限"],"facts":["2400"],"tags":["tool_calc"],"expect_tools":["search_policy","calc"]}
+{"id":"t03","question":"我工龄 12 年了，年假有几天","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["二、年休假"],"facts":["10"],"tags":["tool_tiered"],"expect_tools":["search_policy"]}
+{"id":"t04","question":"年假没休完就离职了，会怎么处理","should_refuse":false,"expect_files":["离职管理.md"],"expect_sections":["三、离职结算"],"facts":["200%"],"tags":["tool_multihop"],"expect_tools":["search_policy"]}
+{"id":"t05","question":"采购三万需要走招投标流程吗","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["不需要"],"tags":["tool_multihop"],"expect_tools":["search_policy"]}
+{"id":"t06","question":"去二线城市出差 5 天，住宿费和餐补合计能报多少","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["一、住宿费上限"],"facts":["2750"],"tags":["tool_calc","tool_multihop"],"expect_tools":["search_policy","calc"]}
+{"id":"t07","question":"预算调剂 30% 要谁批准","should_refuse":false,"expect_files":["预算管理.md"],"expect_sections":["二、调整规则"],"facts":["总经理"],"tags":["tool_tiered"],"expect_tools":["search_policy"]}
+{"id":"t08","question":"单笔 8 万元的采购，审批和付款分别怎么走","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["会签"],"tags":["tool_multihop"],"expect_tools":["search_policy"]}
+{"id":"t09","question":"出差 3 天，去一线城市，能坐飞机吗","should_refuse":false,"expect_files":["差旅报销.md"],"expect_sections":["二、交通标准"],"facts":["经济舱"],"tags":["tool_conditional"],"expect_tools":["search_policy"]}
+{"id":"t10","question":"食堂几点开饭","should_refuse":false,"expect_files":["食堂管理.md"],"expect_sections":["一、开放时间"],"facts":["11:30"],"tags":["tool_alias_retry"],"expect_tools":["search_policy"]}
+{"id":"t11","question":"员工宿舍是几人间","should_refuse":false,"expect_files":["员工宿舍.md"],"expect_sections":["二、住宿标准"],"facts":["两人"],"tags":["tool_alias_retry"],"expect_tools":["search_policy"]}
+{"id":"t12","question":"采购二十五万要走什么流程","should_refuse":false,"expect_files":["采购付款.md"],"expect_sections":["一、采购申请"],"facts":["总经理办公会"],"tags":["tool_tiered"],"expect_tools":["search_policy"]}
+{"id":"t13","question":"借款 5000 元，逾期 20 天没核销会怎样","should_refuse":false,"expect_files":["借款管理.md"],"expect_sections":["三、核销时限"],"facts":["工资"],"tags":["tool_multihop"],"expect_tools":["search_policy"]}
+{"id":"t14","question":"试用期 6 个月，这期间的工资标准是什么","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"],"expect_tools":["search_policy"]}
+{"id":"t15","question":"公司股价多少","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"],"expect_tools":["search_policy"]}
+{"id":"t16","question":"产假有多少天","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"],"expect_tools":["search_policy"]}
+{"id":"t17","question":"年终奖什么时候发","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"],"expect_tools":["search_policy"]}
+{"id":"t18","question":"报销单丢了怎么办","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"],"expect_tools":["search_policy"]}
+{"id":"t19","question":"结婚有礼金吗","should_refuse":true,"expect_files":[],"expect_sections":[],"facts":[],"tags":["negative"],"expect_tools":["search_policy"]}
+{"id":"t20","question":"工作日加班 20 小时，能换多少调休","should_refuse":false,"expect_files":["考勤休假.md"],"expect_sections":["四、加班与调休"],"facts":["30"],"tags":["tool_calc"],"expect_tools":["search_policy","calc"]}

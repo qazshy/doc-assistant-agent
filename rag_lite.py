@@ -18,9 +18,12 @@ from config import MODEL, BASE_URL, API_KEY      # 必须早于 litellm 导入�
 DOCS_DIR = Path(__file__).parent / "data" / "docs"
 
 # 第一道闸的阈值：低于它直接拒答，不进模型。
-# 注意这个值不能设高。语料扩到 52 份后，不相关的问题也能拿到 3 分以上
-# （"公司股价多少"最高分 3.75），而真正的正例最低只有 1.7 分左右，两者区间是重叠的。
-# 所以这里只挡「几乎零命中」，够不够判断交给模型（第二道闸）。
+# 本来凭感觉设在 0.5。用 115 条标注集扫过阈值曲线后确认：
+# 正例最高分中位数 16.4，负例 3.75，理论上切在 4.5 左右能挡住 69% 的负例。
+# 但端到端实测下来，提到 4.5 只会把误拒率从 9.1% 顶到 12.1%，
+# 而误答率一直是 0%——因为 3B 模型自己就会拒答，规则闸提前拦是白亏。
+# 所以保持 0.5：只挡「几乎零命中」，够不够交给第二道闸。
+# 换成按量计费的云端模型时再考虑提到 4.5，省的是调用费不是准确率。
 MIN_SCORE = 0.5
 
 # 用户嘴里的词和文档里的词常常对不上：问"餐补"，文档写的是"餐费补贴"。
@@ -119,12 +122,13 @@ class BM25:
     """经典的词频打分公式。核心思想：词越稀有、在这块里出现越多，这块就越相关。"""
 
     def __init__(self, texts, k1=1.5, b=0.75):
-        self.docs = [tokenize(t) for t in texts]
+        self.docs = [tokenize(t) for t in texts]    # 列表的列表，每个元素是每一块的词列表
         self.k1, self.b = k1, b
         self.N = len(self.docs)
-        self.avgdl = sum(len(d) for d in self.docs) / max(1, self.N)
-        self.tf = [Counter(d) for d in self.docs]
+        self.avgdl = sum(len(d) for d in self.docs) / max(1, self.N)    #平均块长
+        self.tf = [Counter(d) for d in self.docs]   # 注意Counter是计数器，类型是字典，tf是字典的列表
 
+        # tf是块内频率，按词计数，df是文档频率，按块计数，idf是由tf和df计算出的稀有度
         df = Counter()
         for d in self.docs:
             for t in set(d):
@@ -134,10 +138,10 @@ class BM25:
     def score(self, query):
         q = tokenize(query)
         out = []
-        for i, d in enumerate(self.docs):
+        for i, d in enumerate(self.docs):   # 遍历每个块
             dl = len(d)
             s = 0.0
-            for t in q:
+            for t in q:     # 遍历问题分词
                 f = self.tf[i].get(t, 0)
                 if not f:
                     continue
@@ -157,7 +161,7 @@ class Retriever:
         self.bm25 = BM25([c["text"] for c in self.chunks])
 
     @staticmethod
-    def _normalize(query):
+    def _normalize(query):      # 问题预处理
         """把问题里的口语说法换成文档里的说法。"""
         for k, v in QUERY_ALIASES.items():
             query = query.replace(k, v)
@@ -195,6 +199,31 @@ def build_prompt(question, hits):
 REFUSAL = "资料中未提及。"
 
 
+def attribute_sources(answer, hits, min_coverage=0.4):
+    """按答案和每块的字面重合度，判断到底用了哪几块。
+
+    为什么不让模型自己标出处：试过了。在 prompt 里加一条「回答末尾写出处：【文件 · 小节】」，
+    引用精确率确实从 36.3% 涨到 98.8%，但整体准确率从 89.6% 掉到 80.9%——
+    3B 模型的容量被格式要求挤掉了，档位类问题直接答反。7B 以上可以走那条路，
+    3B 走不通，所以这里改用不占模型容量的词面回填：不改 prompt，只事后比字。
+
+    coverage = 答案里有多少比例的词，在这块原文里出现过。
+    """
+    atoks = set(tokenize(answer))
+    if not atoks or not hits:
+        return []
+    scored = []
+    for h in hits:
+        htoks = set(tokenize(h["text"]))
+        scored.append((len(atoks & htoks) / len(atoks), h))
+    scored.sort(key=lambda x: x[0], reverse=True)
+
+    kept = [h for cov, h in scored if cov >= min_coverage]
+    if not kept:                      # 答案全是同义改写、一个字都没重合 → 至少留最高分那块
+        kept = [scored[0][1]]
+    return kept
+
+
 def answer(question, retriever=None, top_k=3):
     """输入一个问题，返回 {answer, sources, hits, refused, reason}。"""
     from litellm import completion      # 放在函数里，是为了让启动更快
@@ -205,7 +234,8 @@ def answer(question, retriever=None, top_k=3):
     # 第一道闸：一个词都没命中，或者最高分太低 → 直接拒答，不浪费一次模型调用
     if not hits or hits[0]["score"] < MIN_SCORE:
         return {"answer": REFUSAL, "sources": [], "hits": hits,
-                "refused": True, "reason": f"最高分 {hits[0]['score'] if hits else 0} < {MIN_SCORE}"}
+                "refused": True,
+                "reason": f"最高分 {hits[0]['score'] if hits else 0} < {MIN_SCORE}"}
 
     resp = completion(model=MODEL, api_key=API_KEY, base_url=BASE_URL,
                       messages=build_prompt(question, hits),
@@ -217,8 +247,10 @@ def answer(question, retriever=None, top_k=3):
         return {"answer": REFUSAL, "sources": [], "hits": hits,
                 "refused": True, "reason": "模型判定资料不足"}
 
-    # 出处：只报回真正被检索用的那几块
-    sources = [{"file": h["file"], "section": h["section"], "score": h["score"]} for h in hits]
+    # 出处：只报回答案里真的用到的块。
+    # 以前是 top-3 全列，所以「出处」里混着没被用到的资料，引用精确率被结构性压在 1/3。
+    sources = [{"file": h["file"], "section": h["section"], "score": h["score"]}
+               for h in attribute_sources(text, hits)]
     return {"answer": text, "sources": sources, "hits": hits, "refused": False, "reason": ""}
 
 
