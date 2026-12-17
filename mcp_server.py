@@ -25,6 +25,7 @@ empty_streak / calc_used / touched 这些"这一轮对话"的状态。
 """
 
 import sys
+import time
 
 from fastmcp import FastMCP
 
@@ -45,6 +46,29 @@ mcp = FastMCP(
 _RETRIEVER = rag_lite.Retriever()
 _BOX = agent.ToolBox(_RETRIEVER)
 
+IDLE_RESET = 60.0        # 秒。两次调用间隔超过它，就当「换了一个问题」
+_last_call = 0.0
+
+
+def _box():
+    """取工具箱；隔了一段时间就当新一轮问答，把这一轮的计数清掉。
+
+    为什么必须清：calc_used 是「一道题最多算两次」的预算，empty_streak 是
+    「连续三次查不到就别查了」的熔断——它们描述一次提问过程，但 MCP 服务是
+    长驻进程，进程里没有「一次提问」这个边界。不清理的话，服务跑一阵之后
+    calc 会永久返回「算数已经做过两次了」，检索也会一直劝模型放弃。
+
+    这里用「空闲 60 秒」近似切分会话。它不是真的会话隔离——同一个客户端
+    一分钟内连问两题，仍然共用一份预算。真要隔离，得按 MCP session 建 box。
+    """
+    global _last_call
+    now = time.monotonic()
+    if now - _last_call > IDLE_RESET:
+        _BOX.reset()
+        _BOX.touched.clear()      # MCP 路径不返回 sources，这批候选只占内存
+    _last_call = now
+    return _BOX
+
 
 # 注意：这里的 docstring 会被 MCP 当成工具的 description 发给客户端，
 # 所以它是「给模型看的提示词」，不是写给人看的注释。改之前想清楚。
@@ -55,7 +79,7 @@ def search_policy(query: str) -> str:
     Args:
         query: 检索词。用文档里的正式说法，例如「住宿费上限」「年休假」「开放时间」。
     """
-    return _BOX.search_policy(query)
+    return _box().search_policy(query)
 
 
 @mcp.tool()
@@ -66,7 +90,7 @@ def read_document(file: str, section: str = "") -> str:
         file: 文件名，例如 差旅报销.md。
         section: 小节名，例如 一、住宿费上限。不填则只列小节。
     """
-    return _BOX.read_document(file, section)
+    return _box().read_document(file, section)
 
 
 @mcp.tool()
@@ -76,7 +100,7 @@ def calc(expression: str) -> str:
     Args:
         expression: 只含数字和 + - * / % ( ) 的算式，例如 4*600。
     """
-    return _BOX.calc(expression)
+    return _box().calc(expression)
 
 
 if __name__ == "__main__":

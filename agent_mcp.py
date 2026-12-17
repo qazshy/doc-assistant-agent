@@ -103,6 +103,8 @@ class MCPToolBox:
         text = text or "(工具没有返回内容)"
         if name == "search_policy":
             self._remember(text)
+        elif name == "read_document":
+            self._remember_doc(args or {}, text)
         return text
 
     def _remember(self, text):
@@ -113,10 +115,35 @@ class MCPToolBox:
             body_start = m.end()
             body_end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
             body = text[body_start:body_end].strip()
-            if not any(c["file"] == file and c["section"] == section
-                       for c in self.touched):
-                self.touched.append({"file": file, "section": section,
-                                     "text": body, "score": 0})
+            self._add(file, section, body)
+
+    def _remember_doc(self, args, text):
+        """read_document 的返回没有文件头，只能按「小节名\\n正文」的格式和参数还原。
+
+        不补这一步的话，靠「读原文」答出来的题，出处候选里一块都没有，
+        attribute_sources 只能退回到别的检索块上——t11 那类题会因此标错出处。
+        """
+        file = str(args.get("file") or "").strip()
+        if not file or not text:
+            return
+        # 这三种回包都是「没读到」，不该记成出处
+        if "没有叫" in text or "里没有含" in text or "要读哪一节" in text:
+            return
+        first, _, rest = text.partition("\n")
+        section = first.strip() or str(args.get("section") or "").strip()
+        self._add(file, section, rest.strip())
+
+    def _add(self, file, section, body):
+        if not section:
+            return
+        if not any(c["file"] == file and c["section"] == section for c in self.touched):
+            self.touched.append({"file": file, "section": section,
+                                 "text": body, "score": 0})
+
+    def reset(self):
+        """每一题开始前清空：跨进程只回文本，上一题的块留着会串到这一题的出处里。"""
+        self.touched.clear()
+        self.same_top_streak = 0
 
     # ---- 生命周期 ----
 

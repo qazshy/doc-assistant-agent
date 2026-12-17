@@ -134,3 +134,27 @@ class TestRemember:
         box._remember(chunk(section="一、住宿费上限"))
         box._remember(chunk(section="四、餐费与补贴"))
         assert len(box.touched) == 2
+
+
+class TestReset:
+    def test_reset清掉一轮的计数_但保留出处候选(self, box):
+        """MCP 服务是长驻进程，没有「一次提问」的边界，只能显式清。
+
+        不清的后果很具体：calc 用满两次之后，那个进程里再也算不了数。
+        """
+        box.calc("1+1")
+        box.calc("2+2")
+        box.empty_streak = 2
+        box.same_top_streak = 2
+        box.last_top = ("a.md", "一")
+        box._remember(chunk())
+
+        assert "两次" in box.calc("3+3"), "预算用完了"
+
+        box.reset()
+        assert box.calc_used == 0
+        assert box.empty_streak == 0
+        assert box.same_top_streak == 0
+        assert box.last_top is None
+        assert len(box.touched) == 1, "已经摸过的块还能当出处候选，别清"
+        assert box.calc("3+3").endswith("= 6")

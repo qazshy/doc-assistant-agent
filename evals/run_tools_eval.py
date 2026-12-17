@@ -91,9 +91,13 @@ def validate(cases, retriever):
 # ---------------- 单条判定 ----------------
 
 def judge(case, r, err):
-    """一条用例判对错。返回 (ok, 说明)。"""
-    if err:
-        return False, f"异常 {err}"
+    """一条用例判对错。返回 (ok, 说明)。
+
+    注意 error 分支在 should_refuse 之前：agent._fail 返回的结果也带 refused=True，
+    如果不先拦下来，负样本遇到「模型超时」会被判成「该拒就拒」——系统崩了反而得分。
+    """
+    if err or r.get("error"):
+        return False, f"异常 {err or r.get('reason', '')}"
     if case["should_refuse"]:
         return (r["refused"], "该拒就拒" if r["refused"] else "负样本被答了（编答案）")
     if r["refused"]:
@@ -174,7 +178,7 @@ def run_all(systems, cases, retriever):
             ok, why = judge(c, r, err)
             row = {
                 "case": c, "answer": r["answer"], "refused": r["refused"],
-                "error": err, "ok": ok, "why": why, "latency": dt,
+                "error": err or (r.get("reason", "") if r.get("error") else ""), "ok": ok, "why": why, "latency": dt,
                 "tool_calls": r.get("tool_calls") or [],
                 "stop": r.get("stop", ""),
                 "tool_hit": tool_hit(c, r.get("tool_calls") or []),

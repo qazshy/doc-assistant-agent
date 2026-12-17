@@ -69,6 +69,17 @@ class TestRefusal:
         assert "没有调用任何工具" in r["reason"]
         assert r["answer"].startswith("（没能完成）")
 
+    def test_没答出来要带error标记(self, retriever, fake_llm):
+        """refused=True 不等于「主动拒答」。
+
+        系统失败（超时、没调工具、收口失败）如果只标 refused，评测会把它们
+        算成「谨慎拒答」——负样本白拿分、误拒率也被算错，指标就开始替系统撒谎。
+        """
+        fake_llm.play(reply("每人每晚 800 元。"))
+        r = agent.answer("住宿费上限", retriever=retriever)
+        assert r["error"] is True
+        assert r["stop"] == "异常退出"
+
     def test_模型说未提及_统一成标准拒答(self, retriever, fake_llm):
         fake_llm.play(search(), reply("资料中未提及。"))
         r = agent.answer("公司股价多少", retriever=retriever)

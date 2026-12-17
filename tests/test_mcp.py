@@ -13,6 +13,7 @@ import re
 import pytest
 
 import agent
+import agent_mcp
 import mcp_server
 from conftest import reply, tool_call
 
@@ -26,11 +27,85 @@ def run(coro):
 def reset_server_state():
     # 服务端的 ToolBox 是模块级单例，calc 预算和熔断计数会跨用例累计。
     # 每个用例开始前清一遍，否则第二个用例会莫名其妙收到"已经做过两次"。
+    # 线上不靠这个 fixture，靠 mcp_server._box() 的空闲重置，见 TestIdleReset。
     mcp_server._BOX.calc_used = 0
     mcp_server._BOX.empty_streak = 0
     mcp_server._BOX.same_top_streak = 0
     mcp_server._BOX.last_top = None
     yield
+
+
+class TestIdleReset:
+    """长驻进程里的「一轮对话」边界只能靠空闲时间来近似。"""
+
+    def test_空闲够久就清计数(self, monkeypatch):
+        now = [1000.0]
+        monkeypatch.setattr(mcp_server.time, "monotonic", lambda: now[0])
+
+        box = mcp_server._box()
+        box.calc("1+1")
+        box.calc("2+2")
+        assert "两次" in box.calc("3+3"), "同一轮里预算该生效"
+
+        now[0] += mcp_server.IDLE_RESET + 1
+        again = mcp_server._box()
+        assert again.calc_used == 0, "隔了这么久还算同一轮，calc 会永久失效"
+        assert again.calc("3+3").endswith("= 6")
+
+    def test_间隔很短不清计数(self, monkeypatch):
+        now = [2000.0]
+        monkeypatch.setattr(mcp_server.time, "monotonic", lambda: now[0])
+
+        box = mcp_server._box()
+        box.calc("1+1")
+        box.calc("2+2")
+
+        now[0] += 1.0              # 一次提问过程中的连续工具调用
+        assert "两次" in mcp_server._box().calc("3+3")
+
+
+class TestMCPToolBoxRemember:
+    """跨进程只回文本，出处候选得从返回里反解。
+
+    这里不启子进程（用 __new__ 造一个空壳），验的是「格式理解对不对」，
+    真实 stdio 那条路由下面的跨进程用例覆盖。
+    """
+
+    @staticmethod
+    def _bare():
+        box = object.__new__(agent_mcp.MCPToolBox)
+        box.touched = []
+        box.same_top_streak = 0
+        return box
+
+    def test_read_document成功回包被记成出处(self):
+        box = self._bare()
+        box._remember_doc({"file": "员工宿舍.md", "section": "二、住宿标准"},
+                          "二、住宿标准\n两人一间，每月收取管理费 300 元。")
+        assert box.touched == [{"file": "员工宿舍.md", "section": "二、住宿标准",
+                                "text": "两人一间，每月收取管理费 300 元。", "score": 0}]
+
+    def test_只列小节不算读到了(self):
+        box = self._bare()
+        box._remember_doc({"file": "员工宿舍.md"},
+                          "员工宿舍.md 共 3 节：\n- 一、申请条件\n- 二、住宿标准\n"
+                          "要读哪一节请再调用一次并带上 section。")
+        assert box.touched == []
+
+    def test_找不到文件或小节都不算(self):
+        box = self._bare()
+        box._remember_doc({"file": "不存在.md"}, "没有叫「不存在.md」的文档。现有文档：…")
+        box._remember_doc({"file": "员工宿舍.md", "section": "九"},
+                          "员工宿舍.md 里没有含「九」的小节。\n现有小节：- 一、申请条件")
+        assert box.touched == []
+
+    def test_reset清掉上一题的出处(self):
+        box = self._bare()
+        box._remember_doc({"file": "a.md", "section": "一"}, "一\n正文")
+        box.same_top_streak = 2
+        box.reset()
+        assert box.touched == [], "上一题摸过的块会串到这一题的出处里"
+        assert box.same_top_streak == 0
 
 
 class TestServerSurface:

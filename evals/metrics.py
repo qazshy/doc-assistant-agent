@@ -101,8 +101,9 @@ def facts_hit(answer, facts):
 def citation_precision(sources, case):
     """返回的出处在期望列表里的占比。
 
-    注意：现在的实现把 top-k 全部当出处返回，不是「真正被引用」的那几块，
-    所以这个数天然被稀释，它衡量的是出处标注的精度上限。
+    `sources` 是 rag_lite.attribute_sources 事后按词面重合度筛出来的
+    「答案真的用到的那几块」，不是 top-k 全量。所以这个数现在有独立信息量：
+    它低就说明回填挑错了块（同义改写多、或几块原文高度相似时会发生）。
     """
     if not sources:
         return None

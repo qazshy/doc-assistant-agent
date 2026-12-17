@@ -3,7 +3,7 @@
 刻意不做的事：
   - 不用向量库、不用 embedding、不用 torch
   - 不用 rerank
-  - 不做评测集
+  - 不在这一层做工具调用（工具循环在 agent.py，评测在 evals/）
 
 只做四件事：能检索、能回答、能标出处、答不出来要拒答。
 """
@@ -199,11 +199,31 @@ def build_prompt(question, hits):
 REFUSAL = "资料中未提及。"
 
 
+def says_not_found(text, max_len=20):
+    """模型这句话是不是在说「资料里没有」。
+
+    以前这里写的是 `"未提及" in text`，看着够用，其实会把正确答案整条丢掉：
+    答案里只要出现这三个字（「制度未提及实习生，但……」「资料没有提及婚假」
+    这类句式很常见），一道答对的题就被判成拒答。3B 尤其爱在末尾补一句
+    「上述资料未提及的部分请咨询人事」，等于自己触发误拒。
+
+    真正的拒答很短，而且以标准句开头。所以只认两种情况：
+      - 整句以 REFUSAL 开头（模型照抄了 prompt 里那句）
+      - 很短（不超过 max_len 个字符）且含「未提及」
+    """
+    t = " ".join(text.split())
+    if not t:
+        return False
+    if t.startswith(REFUSAL):
+        return True
+    return len(t) <= max_len and "未提及" in t
+
+
 def attribute_sources(answer, hits, min_coverage=0.4):
     """按答案和每块的字面重合度，判断到底用了哪几块。
 
     为什么不让模型自己标出处：试过了。在 prompt 里加一条「回答末尾写出处：【文件 · 小节】」，
-    引用精确率确实从 36.3% 涨到 98.8%，但整体准确率从 89.6% 掉到 80.9%——
+    引用精确率确实从 36.4% 涨到 98.8%，但整体准确率从 89.6% 掉到 80.9%——
     3B 模型的容量被格式要求挤掉了，档位类问题直接答反。7B 以上可以走那条路，
     3B 走不通，所以这里改用不占模型容量的词面回填：不改 prompt，只事后比字。
 
@@ -243,7 +263,7 @@ def answer(question, retriever=None, top_k=3):
     text = (resp.choices[0].message.content or "").strip()
 
     # 第二道闸：模型自己说没找到 → 统一成标准拒答
-    if "资料中未提及" in text or "未提及" in text:
+    if says_not_found(text):
         return {"answer": REFUSAL, "sources": [], "hits": hits,
                 "refused": True, "reason": "模型判定资料不足"}
 

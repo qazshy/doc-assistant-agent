@@ -205,6 +205,19 @@ class ToolBox:
         except TypeError as e:
             return f"调用 {name} 的参数不对：{e}"
 
+    def reset(self):
+        """清掉「这一轮问答」的计数，保留 touched（已经摸过的块还能当出处候选）。
+
+        为什么需要它：这三组计数（empty_streak / calc_used / same_top_streak）
+        描述的是「一次提问过程」，而 ToolBox 的生命周期比一次提问长。
+        本地 CLI 每题新建一个 box 没问题，但 MCP 服务是长驻进程——不清理的话，
+        calc 用满两次之后，那个进程里后续所有问题都再也算不了数。
+        """
+        self.empty_streak = 0
+        self.calc_used = 0
+        self.last_top = None
+        self.same_top_streak = 0
+
     def _remember(self, chunk):
         if not any(c["file"] == chunk["file"] and c["section"] == chunk["section"]
                    for c in self.touched):
@@ -251,6 +264,8 @@ def answer(question, retriever=None, max_steps=MAX_STEPS, verbose=False,
         raise RuntimeError("unreachable")
 
     box = box if box is not None else ToolBox(retriever)
+    if hasattr(box, "reset"):
+        box.reset()          # 复用同一个 box（MCP 服务、agent_mcp demo）时，按题清计数
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": question},
@@ -346,7 +361,9 @@ def answer(question, retriever=None, max_steps=MAX_STEPS, verbose=False,
     if not text:
         return _fail("模型没有给出回答", steps, called)
 
-    if "未提及" in text:
+    # 拒答闸：和单轮链路用同一条规则，别在两个地方各写一份（以前这里写的是
+    # `"未提及" in text`，答案里带这三个字就会被整条丢掉）
+    if rag_lite.says_not_found(text):
         return {"answer": rag_lite.REFUSAL, "sources": [], "hits": box.touched,
                 "refused": True, "reason": "模型判定资料不足", "stop": stop,
                 "steps": steps, "tool_calls": called}
@@ -360,9 +377,15 @@ def answer(question, retriever=None, max_steps=MAX_STEPS, verbose=False,
 
 
 def _fail(reason, steps, called):
+    """没答出来（超时、没调工具、收口失败）。
+
+    注意 error=True：这和「资料里没有、主动拒答」是两回事。
+    不加这个标记的话，评测会把「模型超时」当成「谨慎拒答」，
+    负样本白拿分、误拒率也被算错——指标会替系统撒谎。
+    """
     return {"answer": f"（没能完成）{reason}", "sources": [], "hits": [],
             "refused": True, "reason": reason, "stop": "异常退出",
-            "steps": steps, "tool_calls": called}
+            "error": True, "steps": steps, "tool_calls": called}
 
 
 # ---------------- 手工试用 ----------------
